@@ -247,3 +247,34 @@ Development
 Python (Pandas, NumPy, Matplotlib, Seaborn) · SQL (SQLite / MySQL /
 PostgreSQL-compatible) · Reddit API (PRAW) · Chart.js (interactive
 dashboard) · Power BI (guide provided) · Git & GitHub
+
+---
+
+## 11. Git & GitHub Setup
+
+This project ships as an already-initialized git repo (one commit, clean
+history). To push it to your own GitHub:
+
+```bash
+# 1. Create a new empty repo on GitHub (no README/license — you already have one)
+#    e.g. via github.com/new, name it "viral-vortex"
+
+# 2. From inside the project folder:
+git remote add origin https://github.com/<your-username>/viral-vortex.git
+git branch -M main
+git push -u origin main
+```
+
+Notes:
+- `.gitignore` already excludes `.env`, `__pycache__/`, and virtual
+  environments.
+- `.env.example` documents the three Reddit API variables you need —
+  copy it to `.env`, fill in real values, and never commit `.env` itself.
+- `requirements.txt` lists all Python dependencies
+  (`pip install -r requirements.txt`).
+- The repo currently includes the generated demo dataset
+  (`data/*.csv`, `data/viral_vortex.db`) so the project is fully reviewable
+  without running anything. If you switch to live API data and it grows
+  large, uncomment the `data/` lines in `.gitignore` and use
+  [Git LFS](https://git-lfs.com/) or keep raw data out of version control
+  entirely — a common pattern for portfolio repos.
