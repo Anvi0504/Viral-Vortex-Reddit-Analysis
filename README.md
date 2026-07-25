@@ -1,0 +1,249 @@
+# 🌀 Viral Vortex — Social Media Trend Intelligence Dashboard
+
+An end-to-end data analytics project that analyzes Reddit content to discover
+what makes posts go viral — and turns that into concrete publishing
+recommendations for marketing teams.
+
+**Live deliverable:** `dashboard/viral_vortex_dashboard.html` — open it in any
+browser. Filter by subreddit, topic, day-period, or week and every chart
+updates live.
+
+---
+
+## 1. Business Problem
+
+Marketing agencies and businesses spend heavily on social media campaigns but
+often don't know:
+- Which content performs best
+- Which topics attract the most audience
+- When to publish posts
+- Which communities to target
+
+**Viral Vortex** answers these questions by collecting Reddit post data,
+engineering engagement features, and surfacing the patterns that separate a
+post that gets 20 upvotes from one that gets 20,000.
+
+---
+
+## 2. Project Workflow
+
+| Step | Script | What it does |
+|---|---|---|
+| 1. Collect | `scripts/01_reddit_collector.py` | Live Reddit API collection via PRAW (needs API keys) |
+| 1b. Demo data | `scripts/02_synthetic_data_generator.py` | Generates a realistic 6,000-post dataset with the same schema, so the project runs with zero setup |
+| 2. Clean | `scripts/03_data_cleaning.py` | Dedup, missing values, invalid numbers, timestamp parsing, NSFW filtering |
+| 3. Feature engineer | `scripts/04_feature_engineering.py` | posting_hour, title_length, topic tagging, engagement_score, virality_tier, etc. |
+| 4. Load to SQL | `scripts/05_load_to_sql.py` | Loads the featured dataset into a SQLite DB (`data/viral_vortex.db`) |
+| 5. SQL analysis | `sql/01_schema.sql`, `sql/02_analysis_queries.sql` | Schema + 10 business-question queries, portable to MySQL/PostgreSQL |
+| 6. KPIs | `scripts/06_kpi_summary.py` | Computes all dashboard KPIs, exports JSON + CSV |
+| 7. EDA | `scripts/07_eda_analysis.py` | 6 charts + keyword-frequency analysis of high-performing titles |
+| 8. Dashboard | `dashboard/viral_vortex_dashboard.html` | Interactive, filterable dashboard (Chart.js) |
+
+Run them in order from inside `scripts/`:
+
+```bash
+pip install pandas numpy matplotlib seaborn praw --break-system-packages
+
+python 02_synthetic_data_generator.py   # or 01_reddit_collector.py with real API keys
+python 03_data_cleaning.py
+python 04_feature_engineering.py
+python 05_load_to_sql.py
+python 06_kpi_summary.py
+python 07_eda_analysis.py
+```
+
+Then open `dashboard/viral_vortex_dashboard.html` in a browser.
+
+---
+
+## 3. Data
+
+**Columns collected:** post_id, title, author, subreddit, upvotes, upvote_ratio,
+num_comments, created_utc, post_url, permalink, selftext, is_self, over_18, flair.
+
+**Engineered features:** posting_hour, posting_day_of_week, is_weekend,
+day_period, title_length, title_word_count, has_question_mark, has_number,
+topic_category, is_ai_related, content_type, engagement_score,
+comments_per_upvote, virality_tier.
+
+**engagement_score** is the primary KPI used throughout the project:
+`engagement_score = upvotes + (num_comments × 4)` — comments are weighted
+higher because they represent deeper engagement than a passive upvote.
+
+**Dataset used in this build:** 6,000 raw posts → 5,880 after cleaning (3.0%
+removed: duplicates, invalid values, NSFW content) across 13 subreddits and
+908 unique authors, spanning a 6-month window.
+
+> To connect this to **live** Reddit data instead of the demo dataset: create
+> an app at reddit.com/prefs/apps, set `REDDIT_CLIENT_ID`,
+> `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` as environment variables, and
+> run `01_reddit_collector.py`. Everything downstream (cleaning → dashboard)
+> works unchanged because the schema is identical.
+
+---
+
+## 4. Business Insights (from this dataset)
+
+1. **AI & Machine Learning content dominates engagement.** Posts tagged
+   AI/ML average an engagement score of **318.5** — the highest of any topic
+   category, and ~44% above the lowest-performing category (Corporate &
+   Business, 218.0). AI-related posts make up **30.7%** of all posts
+   collected.
+
+2. **Evening is the best time to post.** The 18:00–22:00 window
+   significantly outperforms the rest of the day, peaking at **19:00
+   (avg. engagement 347.6)**. Evening posts overall average **308.3** vs.
+   just **188.8** for morning posts (5:00–11:00) — a **63% gap**.
+
+3. **Some communities consistently outperform others.** r/artificial
+   (381.8 avg. engagement) and r/MachineLearning (333.3) lead the pack,
+   while r/personalfinance (156.2) and r/investing (184.6) trail well
+   behind — tech-oriented communities outperform finance-oriented ones by
+   roughly **2×**.
+
+4. **Short titles slightly outperform long ones.** Titles of 6 words or
+   fewer average **274.7** engagement vs. **251.5** for medium-length
+   titles (7–12 words) — punchy, direct titles edge out explanatory ones.
+
+5. **Certain keywords recur in high-performing posts.** Titles that score
+   in the top 20% of engagement disproportionately contain words like
+   *"explained," "study," "learning," "update,"* and *"policy"* —
+   suggesting explanatory/authoritative framing outperforms vague hype
+   language.
+
+6. **Self posts and link posts perform almost identically** (256.3 vs.
+   256.8 avg. engagement) — format matters far less than topic and timing.
+
+7. **A small share of posts drives outsized results.** The top 5% of posts
+   (the "Viral" tier) account for a disproportionate share of total
+   upvotes — reinforcing that virality is concentrated, not evenly spread.
+
+---
+
+## 5. Business Recommendations
+
+- **Publish in the 18:00–22:00 window**, targeting 19:00 specifically, to
+  capture the evening engagement peak — avoid the 00:00–06:00 dead zone.
+- **Prioritize AI/tech topics** in the content calendar; they consistently
+  out-engage finance and general-interest content in this audience.
+- **Target tech-forward communities** (r/artificial, r/MachineLearning,
+  r/dataisbeautiful) over finance-adjacent ones when engagement is the goal.
+- **Keep titles short and direct** (under ~6 words performs best) and lean
+  on explanatory framing ("X explained," "new study on X") rather than
+  clickbait language.
+- **Don't over-invest in format** (self-post vs. link) — the topic and
+  timing decisions matter far more than the post type.
+- **Expect a power-law outcome**: budget campaigns assuming most posts will
+  be modest performers and a small number will drive the majority of reach
+  — plan volume accordingly rather than betting everything on one post.
+
+---
+
+## 6. SQL Analysis
+
+All business questions are answered directly in SQL — see
+`sql/02_analysis_queries.sql` for the full set (trending topics, best
+posting time, top creators/communities, weekly trend, keyword growth,
+title-length correlation, content-type comparison, and a single-row KPI
+summary query). The schema (`sql/01_schema.sql`) is written for
+MySQL/PostgreSQL; the project also loads it into a local SQLite database
+(`data/viral_vortex.db`) so every query is runnable immediately with no
+server setup:
+
+```bash
+sqlite3 data/viral_vortex.db < sql/02_analysis_queries.sql
+```
+
+---
+
+## 7. Dashboard
+
+`dashboard/viral_vortex_dashboard.html` is a self-contained, interactive
+dashboard (no server required — just open the file) built with Chart.js.
+
+**Features:**
+- KPI header: total posts, total upvotes, avg comments, communities,
+  creators, % AI-related
+- Filters: subreddit, topic category, day period, week — every chart
+  re-aggregates live as filters change
+- Charts: engagement by hour, day-period ranking, top communities,
+  trending topics (volume + engagement), weekly trend with AI-topic-share
+  overlay, virality tier distribution, content-type comparison, day-of-week
+  performance
+- Top Performing Posts table (top 150 posts, filterable by the same
+  controls)
+
+### Building this as a Power BI dashboard instead
+
+This project is designed so the cleaned/featured data drops straight into
+Power BI:
+
+1. Open Power BI Desktop → **Get Data → Text/CSV** → select
+   `data/featured_reddit_posts.csv` (or connect directly to
+   `data/viral_vortex.db` / your MySQL/PostgreSQL instance via **Get Data →
+   Database**).
+2. In Power Query, confirm data types: `created_utc` as Date/Time,
+   `is_weekend`/`is_self`/`is_ai_related` as True/False, `engagement_score`
+   as Decimal.
+3. Build visuals directly from the KPIs already computed in
+   `outputs/kpi_summary.json` / `outputs/kpi_summary.csv`, or recreate them
+   with DAX measures, e.g.:
+   ```
+   Total Upvotes = SUM(reddit_posts[upvotes])
+   Avg Engagement = AVERAGE(reddit_posts[engagement_score])
+   AI Post % = DIVIDE(CALCULATE(COUNTROWS(reddit_posts), reddit_posts[is_ai_related]=TRUE), COUNTROWS(reddit_posts))
+   ```
+4. Recommended visuals: Card visuals for the KPI row; Clustered bar chart
+   for engagement by subreddit; Line chart for weekly trend; Matrix for
+   topic × virality tier; Slicers for subreddit, topic_category,
+   posting_day_of_week, and a date range slicer on `created_utc`.
+5. Publish to the Power BI Service and share, or export to PDF/PowerPoint
+   for a static report.
+
+---
+
+## 8. Project Structure
+
+```
+viral-vortex/
+├── README.md
+├── data/
+│   ├── raw_reddit_posts.csv
+│   ├── cleaned_reddit_posts.csv
+│   ├── featured_reddit_posts.csv
+│   └── viral_vortex.db
+├── scripts/
+│   ├── 01_reddit_collector.py
+│   ├── 02_synthetic_data_generator.py
+│   ├── 03_data_cleaning.py
+│   ├── 04_feature_engineering.py
+│   ├── 05_load_to_sql.py
+│   ├── 06_kpi_summary.py
+│   └── 07_eda_analysis.py
+├── sql/
+│   ├── 01_schema.sql
+│   └── 02_analysis_queries.sql
+├── outputs/
+│   ├── kpi_summary.json / .csv
+│   ├── top_keywords_high_performing.csv
+│   └── charts/ (6 PNG charts from EDA)
+└── dashboard/
+    └── viral_vortex_dashboard.html
+```
+
+---
+
+## 9. Skills Demonstrated
+
+Data Collection (API) · Data Cleaning & Preprocessing · Exploratory Data
+Analysis · SQL Querying · Feature Engineering · KPI Design · Data
+Visualization · Business Intelligence · Data Storytelling · Dashboard
+Development
+
+---
+
+## 10. Technologies
+
+Python (Pandas, NumPy, Matplotlib, Seaborn) · SQL (SQLite / MySQL /
+PostgreSQL-compatible) · Reddit API (PRAW) · Chart.js (interactive
+dashboard) · Power BI (guide provided) · Git & GitHub

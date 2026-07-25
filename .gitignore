@@ -1,0 +1,17 @@
+# Environment / secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Large / regeneratable data (keep small sample outputs, ignore raw bulk if you swap to live API)
+# Uncomment below if your live-collected dataset gets large:
+# data/raw_reddit_posts.csv
+# data/*.db

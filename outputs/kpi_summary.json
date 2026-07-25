@@ -1,0 +1,819 @@
+{
+  "total_posts": 5880,
+  "total_upvotes": 1028221,
+  "avg_upvotes": 174.9,
+  "avg_comments": 20.4,
+  "avg_upvote_ratio": 0.848,
+  "communities_covered": 13,
+  "unique_creators": 908,
+  "ai_related_pct": 30.7,
+  "date_range": {
+    "start": "2026-01-26",
+    "end": "2026-07-25"
+  },
+  "top_topics": [
+    {
+      "topic_category": "AI & Machine Learning",
+      "post_count": 1803,
+      "avg_engagement": 318.5,
+      "total_upvotes": 394215
+    },
+    {
+      "topic_category": "Finance & Markets",
+      "post_count": 661,
+      "avg_engagement": 246.6,
+      "total_upvotes": 110369
+    },
+    {
+      "topic_category": "Security",
+      "post_count": 211,
+      "avg_engagement": 240.3,
+      "total_upvotes": 34610
+    },
+    {
+      "topic_category": "Hardware & Devices",
+      "post_count": 768,
+      "avg_engagement": 232.3,
+      "total_upvotes": 120262
+    },
+    {
+      "topic_category": "General / Other",
+      "post_count": 590,
+      "avg_engagement": 229.9,
+      "total_upvotes": 92086
+    },
+    {
+      "topic_category": "Policy & Regulation",
+      "post_count": 1140,
+      "avg_engagement": 221.3,
+      "total_upvotes": 171698
+    },
+    {
+      "topic_category": "Corporate & Business",
+      "post_count": 707,
+      "avg_engagement": 218.0,
+      "total_upvotes": 104981
+    }
+  ],
+  "best_hours": [
+    {
+      "posting_hour": 19,
+      "avg_engagement": 347.6
+    },
+    {
+      "posting_hour": 18,
+      "avg_engagement": 327.3
+    },
+    {
+      "posting_hour": 22,
+      "avg_engagement": 320.6
+    },
+    {
+      "posting_hour": 21,
+      "avg_engagement": 316.2
+    },
+    {
+      "posting_hour": 20,
+      "avg_engagement": 313.0
+    }
+  ],
+  "hourly_engagement": [
+    {
+      "posting_hour": 0,
+      "avg_engagement": 213.1
+    },
+    {
+      "posting_hour": 1,
+      "avg_engagement": 108.3
+    },
+    {
+      "posting_hour": 2,
+      "avg_engagement": 155.2
+    },
+    {
+      "posting_hour": 3,
+      "avg_engagement": 85.0
+    },
+    {
+      "posting_hour": 4,
+      "avg_engagement": 195.8
+    },
+    {
+      "posting_hour": 5,
+      "avg_engagement": 143.3
+    },
+    {
+      "posting_hour": 6,
+      "avg_engagement": 119.9
+    },
+    {
+      "posting_hour": 7,
+      "avg_engagement": 200.3
+    },
+    {
+      "posting_hour": 8,
+      "avg_engagement": 175.5
+    },
+    {
+      "posting_hour": 9,
+      "avg_engagement": 203.8
+    },
+    {
+      "posting_hour": 10,
+      "avg_engagement": 190.1
+    },
+    {
+      "posting_hour": 11,
+      "avg_engagement": 204.7
+    },
+    {
+      "posting_hour": 12,
+      "avg_engagement": 242.4
+    },
+    {
+      "posting_hour": 13,
+      "avg_engagement": 258.8
+    },
+    {
+      "posting_hour": 14,
+      "avg_engagement": 243.0
+    },
+    {
+      "posting_hour": 15,
+      "avg_engagement": 266.7
+    },
+    {
+      "posting_hour": 16,
+      "avg_engagement": 229.1
+    },
+    {
+      "posting_hour": 17,
+      "avg_engagement": 212.9
+    },
+    {
+      "posting_hour": 18,
+      "avg_engagement": 327.3
+    },
+    {
+      "posting_hour": 19,
+      "avg_engagement": 347.6
+    },
+    {
+      "posting_hour": 20,
+      "avg_engagement": 313.0
+    },
+    {
+      "posting_hour": 21,
+      "avg_engagement": 316.2
+    },
+    {
+      "posting_hour": 22,
+      "avg_engagement": 320.6
+    },
+    {
+      "posting_hour": 23,
+      "avg_engagement": 230.8
+    }
+  ],
+  "day_period_ranking": [
+    {
+      "day_period": "Evening (17-21)",
+      "avg_engagement": 308.3
+    },
+    {
+      "day_period": "Afternoon (12-16)",
+      "avg_engagement": 248.0
+    },
+    {
+      "day_period": "Night (22-4)",
+      "avg_engagement": 238.8
+    },
+    {
+      "day_period": "Morning (5-11)",
+      "avg_engagement": 188.8
+    }
+  ],
+  "day_of_week_ranking": [
+    {
+      "posting_day_of_week": "Monday",
+      "avg_engagement": 248.6
+    },
+    {
+      "posting_day_of_week": "Tuesday",
+      "avg_engagement": 250.2
+    },
+    {
+      "posting_day_of_week": "Wednesday",
+      "avg_engagement": 238.0
+    },
+    {
+      "posting_day_of_week": "Thursday",
+      "avg_engagement": 257.9
+    },
+    {
+      "posting_day_of_week": "Friday",
+      "avg_engagement": 272.6
+    },
+    {
+      "posting_day_of_week": "Saturday",
+      "avg_engagement": 253.4
+    },
+    {
+      "posting_day_of_week": "Sunday",
+      "avg_engagement": 276.5
+    }
+  ],
+  "top_communities": [
+    {
+      "subreddit": "artificial",
+      "post_count": 460,
+      "avg_engagement": 381.8,
+      "avg_upvotes": 264.3,
+      "avg_comments": 29.4
+    },
+    {
+      "subreddit": "MachineLearning",
+      "post_count": 448,
+      "avg_engagement": 333.3,
+      "avg_upvotes": 235.6,
+      "avg_comments": 24.4
+    },
+    {
+      "subreddit": "dataisbeautiful",
+      "post_count": 457,
+      "avg_engagement": 284.5,
+      "avg_upvotes": 193.0,
+      "avg_comments": 22.9
+    },
+    {
+      "subreddit": "Futurology",
+      "post_count": 478,
+      "avg_engagement": 276.2,
+      "avg_upvotes": 191.0,
+      "avg_comments": 21.3
+    },
+    {
+      "subreddit": "wallstreetbets",
+      "post_count": 453,
+      "avg_engagement": 259.6,
+      "avg_upvotes": 174.0,
+      "avg_comments": 21.4
+    },
+    {
+      "subreddit": "technology",
+      "post_count": 412,
+      "avg_engagement": 257.8,
+      "avg_upvotes": 176.1,
+      "avg_comments": 20.4
+    },
+    {
+      "subreddit": "programming",
+      "post_count": 434,
+      "avg_engagement": 253.9,
+      "avg_upvotes": 174.5,
+      "avg_comments": 19.8
+    },
+    {
+      "subreddit": "worldnews",
+      "post_count": 470,
+      "avg_engagement": 243.4,
+      "avg_upvotes": 165.8,
+      "avg_comments": 19.4
+    },
+    {
+      "subreddit": "gadgets",
+      "post_count": 443,
+      "avg_engagement": 242.6,
+      "avg_upvotes": 163.1,
+      "avg_comments": 19.9
+    },
+    {
+      "subreddit": "science",
+      "post_count": 471,
+      "avg_engagement": 241.2,
+      "avg_upvotes": 164.2,
+      "avg_comments": 19.2
+    },
+    {
+      "subreddit": "cryptocurrency",
+      "post_count": 422,
+      "avg_engagement": 220.5,
+      "avg_upvotes": 146.7,
+      "avg_comments": 18.4
+    },
+    {
+      "subreddit": "investing",
+      "post_count": 472,
+      "avg_engagement": 184.6,
+      "avg_upvotes": 122.5,
+      "avg_comments": 15.5
+    },
+    {
+      "subreddit": "personalfinance",
+      "post_count": 460,
+      "avg_engagement": 156.2,
+      "avg_upvotes": 102.8,
+      "avg_comments": 13.4
+    }
+  ],
+  "top_creators": [
+    {
+      "author": "user_41",
+      "post_count": 3,
+      "avg_engagement": 1755.0,
+      "total_upvotes": 3937
+    },
+    {
+      "author": "user_804",
+      "post_count": 3,
+      "avg_engagement": 1521.3,
+      "total_upvotes": 3464
+    },
+    {
+      "author": "user_451",
+      "post_count": 5,
+      "avg_engagement": 1415.2,
+      "total_upvotes": 4440
+    },
+    {
+      "author": "user_834",
+      "post_count": 6,
+      "avg_engagement": 1194.8,
+      "total_upvotes": 4829
+    },
+    {
+      "author": "user_347",
+      "post_count": 4,
+      "avg_engagement": 1133.8,
+      "total_upvotes": 2907
+    },
+    {
+      "author": "user_190",
+      "post_count": 5,
+      "avg_engagement": 1089.4,
+      "total_upvotes": 3867
+    },
+    {
+      "author": "user_364",
+      "post_count": 4,
+      "avg_engagement": 944.0,
+      "total_upvotes": 2564
+    },
+    {
+      "author": "user_848",
+      "post_count": 3,
+      "avg_engagement": 901.7,
+      "total_upvotes": 2321
+    },
+    {
+      "author": "user_579",
+      "post_count": 5,
+      "avg_engagement": 864.6,
+      "total_upvotes": 3079
+    },
+    {
+      "author": "user_868",
+      "post_count": 5,
+      "avg_engagement": 848.2,
+      "total_upvotes": 3621
+    },
+    {
+      "author": "user_264",
+      "post_count": 5,
+      "avg_engagement": 844.4,
+      "total_upvotes": 2606
+    },
+    {
+      "author": "user_897",
+      "post_count": 3,
+      "avg_engagement": 833.7,
+      "total_upvotes": 1633
+    },
+    {
+      "author": "user_795",
+      "post_count": 8,
+      "avg_engagement": 804.8,
+      "total_upvotes": 4910
+    },
+    {
+      "author": "user_573",
+      "post_count": 5,
+      "avg_engagement": 799.0,
+      "total_upvotes": 2939
+    },
+    {
+      "author": "user_80",
+      "post_count": 8,
+      "avg_engagement": 785.4,
+      "total_upvotes": 4347
+    }
+  ],
+  "top_posts": [
+    {
+      "title": "Earnings warning chip: what you need to know",
+      "subreddit": "programming",
+      "author": "user_41",
+      "upvotes": 3807,
+      "num_comments": 308,
+      "engagement_score": 5039.0,
+      "created_utc": "2026-05-15 18:20:41+00:00"
+    },
+    {
+      "title": "Ask r/: best startup resources for learning explained?",
+      "subreddit": "MachineLearning",
+      "author": "user_795",
+      "upvotes": 3734,
+      "num_comments": 299,
+      "engagement_score": 4930.0,
+      "created_utc": "2026-03-13 20:11:59+00:00"
+    },
+    {
+      "title": "Just tried explained for study - here's what happened",
+      "subreddit": "artificial",
+      "author": "user_834",
+      "upvotes": 3002,
+      "num_comments": 441,
+      "engagement_score": 4766.0,
+      "created_utc": "2026-02-26 20:31:06+00:00"
+    },
+    {
+      "title": "Review urgent explained in 5 minutes",
+      "subreddit": "MachineLearning",
+      "author": "user_190",
+      "upvotes": 3336,
+      "num_comments": 318,
+      "engagement_score": 4608.0,
+      "created_utc": "2026-03-29 12:47:44+00:00"
+    },
+    {
+      "title": "Guide banned explained in 5 minutes",
+      "subreddit": "science",
+      "author": "user_804",
+      "upvotes": 3292,
+      "num_comments": 264,
+      "engagement_score": 4348.0,
+      "created_utc": "2026-02-15 13:06:27+00:00"
+    },
+    {
+      "title": "Explained review sees update after latest announcement",
+      "subreddit": "gadgets",
+      "author": "user_347",
+      "upvotes": 2716,
+      "num_comments": 373,
+      "engagement_score": 4208.0,
+      "created_utc": "2026-07-05 19:11:11+00:00"
+    },
+    {
+      "title": "Regulation vs policy: which one actually uses you won't believe better",
+      "subreddit": "investing",
+      "author": "user_451",
+      "upvotes": 2401,
+      "num_comments": 425,
+      "engagement_score": 4101.0,
+      "created_utc": "2026-02-27 16:25:44+00:00"
+    },
+    {
+      "title": "My honest opinion on warning and the future of review",
+      "subreddit": "dataisbeautiful",
+      "author": "user_88",
+      "upvotes": 2470,
+      "num_comments": 376,
+      "engagement_score": 3974.0,
+      "created_utc": "2026-05-12 12:48:18+00:00"
+    },
+    {
+      "title": "Breaking: record earnings guide",
+      "subreddit": "Futurology",
+      "author": "user_264",
+      "upvotes": 2422,
+      "num_comments": 370,
+      "engagement_score": 3902.0,
+      "created_utc": "2026-02-12 10:00:19+00:00"
+    },
+    {
+      "title": "Robot: the startup report nobody saw coming",
+      "subreddit": "science",
+      "author": "user_868",
+      "upvotes": 3340,
+      "num_comments": 120,
+      "engagement_score": 3820.0,
+      "created_utc": "2026-06-10 19:34:52+00:00"
+    },
+    {
+      "title": "Warning: the market policy nobody saw coming",
+      "subreddit": "artificial",
+      "author": "user_265",
+      "upvotes": 2229,
+      "num_comments": 375,
+      "engagement_score": 3729.0,
+      "created_utc": "2026-06-19 18:07:54+00:00"
+    },
+    {
+      "title": "Review warning explained in 5 minutes",
+      "subreddit": "science",
+      "author": "user_230",
+      "upvotes": 2460,
+      "num_comments": 301,
+      "engagement_score": 3664.0,
+      "created_utc": "2026-03-02 19:08:42+00:00"
+    },
+    {
+      "title": "Chip leaked explained in 5 minutes",
+      "subreddit": "programming",
+      "author": "user_82",
+      "upvotes": 2763,
+      "num_comments": 202,
+      "engagement_score": 3571.0,
+      "created_utc": "2026-02-08 17:12:00+00:00"
+    },
+    {
+      "title": "Chatgpt: the startup update nobody saw coming",
+      "subreddit": "personalfinance",
+      "author": "user_444",
+      "upvotes": 2643,
+      "num_comments": 202,
+      "engagement_score": 3451.0,
+      "created_utc": "2026-05-06 19:02:04+00:00"
+    },
+    {
+      "title": "Breaking: artificial intelligence regulation earnings",
+      "subreddit": "science",
+      "author": "user_715",
+      "upvotes": 2207,
+      "num_comments": 303,
+      "engagement_score": 3419.0,
+      "created_utc": "2026-07-11 20:35:29+00:00"
+    },
+    {
+      "title": "Just tried just released for earnings - here's what happened",
+      "subreddit": "cryptocurrency",
+      "author": "user_80",
+      "upvotes": 2006,
+      "num_comments": 315,
+      "engagement_score": 3266.0,
+      "created_utc": "2026-02-20 18:52:24+00:00"
+    },
+    {
+      "title": "Breaking: urgent earnings layoffs",
+      "subreddit": "artificial",
+      "author": "user_878",
+      "upvotes": 1875,
+      "num_comments": 320,
+      "engagement_score": 3155.0,
+      "created_utc": "2026-03-11 11:31:24+00:00"
+    },
+    {
+      "title": "Regulation banned regulation: what you need to know",
+      "subreddit": "wallstreetbets",
+      "author": "user_595",
+      "upvotes": 2346,
+      "num_comments": 197,
+      "engagement_score": 3134.0,
+      "created_utc": "2026-07-18 18:18:29+00:00"
+    },
+    {
+      "title": "Update vs market: which one actually uses urgent better",
+      "subreddit": "artificial",
+      "author": "user_754",
+      "upvotes": 2225,
+      "num_comments": 222,
+      "engagement_score": 3113.0,
+      "created_utc": "2026-04-22 15:22:38+00:00"
+    },
+    {
+      "title": "Just tried insane for merger - here's what happened",
+      "subreddit": "science",
+      "author": "user_329",
+      "upvotes": 1789,
+      "num_comments": 321,
+      "engagement_score": 3073.0,
+      "created_utc": "2026-02-01 21:23:58+00:00"
+    }
+  ],
+  "weekly_trend": [
+    {
+      "year_week": "2026-W04",
+      "post_count": 223,
+      "total_upvotes": 39365,
+      "avg_engagement": 263.2,
+      "ai_share_pct": 27.8
+    },
+    {
+      "year_week": "2026-W05",
+      "post_count": 230,
+      "total_upvotes": 38949,
+      "avg_engagement": 245.6,
+      "ai_share_pct": 29.1
+    },
+    {
+      "year_week": "2026-W06",
+      "post_count": 218,
+      "total_upvotes": 42033,
+      "avg_engagement": 284.8,
+      "ai_share_pct": 33.0
+    },
+    {
+      "year_week": "2026-W07",
+      "post_count": 225,
+      "total_upvotes": 41402,
+      "avg_engagement": 268.5,
+      "ai_share_pct": 27.6
+    },
+    {
+      "year_week": "2026-W08",
+      "post_count": 221,
+      "total_upvotes": 44992,
+      "avg_engagement": 297.2,
+      "ai_share_pct": 34.4
+    },
+    {
+      "year_week": "2026-W09",
+      "post_count": 235,
+      "total_upvotes": 36671,
+      "avg_engagement": 235.2,
+      "ai_share_pct": 34.0
+    },
+    {
+      "year_week": "2026-W10",
+      "post_count": 217,
+      "total_upvotes": 40415,
+      "avg_engagement": 275.8,
+      "ai_share_pct": 30.0
+    },
+    {
+      "year_week": "2026-W11",
+      "post_count": 234,
+      "total_upvotes": 38614,
+      "avg_engagement": 246.7,
+      "ai_share_pct": 29.9
+    },
+    {
+      "year_week": "2026-W12",
+      "post_count": 222,
+      "total_upvotes": 37971,
+      "avg_engagement": 253.8,
+      "ai_share_pct": 32.0
+    },
+    {
+      "year_week": "2026-W13",
+      "post_count": 227,
+      "total_upvotes": 30637,
+      "avg_engagement": 200.4,
+      "ai_share_pct": 26.4
+    },
+    {
+      "year_week": "2026-W14",
+      "post_count": 224,
+      "total_upvotes": 41376,
+      "avg_engagement": 269.8,
+      "ai_share_pct": 33.9
+    },
+    {
+      "year_week": "2026-W15",
+      "post_count": 223,
+      "total_upvotes": 35728,
+      "avg_engagement": 235.3,
+      "ai_share_pct": 35.4
+    },
+    {
+      "year_week": "2026-W16",
+      "post_count": 222,
+      "total_upvotes": 41231,
+      "avg_engagement": 265.3,
+      "ai_share_pct": 32.9
+    },
+    {
+      "year_week": "2026-W17",
+      "post_count": 228,
+      "total_upvotes": 39066,
+      "avg_engagement": 252.2,
+      "ai_share_pct": 31.1
+    },
+    {
+      "year_week": "2026-W18",
+      "post_count": 221,
+      "total_upvotes": 40642,
+      "avg_engagement": 263.4,
+      "ai_share_pct": 27.6
+    },
+    {
+      "year_week": "2026-W19",
+      "post_count": 244,
+      "total_upvotes": 47962,
+      "avg_engagement": 290.3,
+      "ai_share_pct": 29.1
+    },
+    {
+      "year_week": "2026-W20",
+      "post_count": 227,
+      "total_upvotes": 46920,
+      "avg_engagement": 295.3,
+      "ai_share_pct": 34.4
+    },
+    {
+      "year_week": "2026-W21",
+      "post_count": 201,
+      "total_upvotes": 33006,
+      "avg_engagement": 245.9,
+      "ai_share_pct": 24.9
+    },
+    {
+      "year_week": "2026-W22",
+      "post_count": 231,
+      "total_upvotes": 33642,
+      "avg_engagement": 211.1,
+      "ai_share_pct": 25.1
+    },
+    {
+      "year_week": "2026-W23",
+      "post_count": 238,
+      "total_upvotes": 43930,
+      "avg_engagement": 259.3,
+      "ai_share_pct": 34.5
+    },
+    {
+      "year_week": "2026-W24",
+      "post_count": 244,
+      "total_upvotes": 45639,
+      "avg_engagement": 278.3,
+      "ai_share_pct": 32.4
+    },
+    {
+      "year_week": "2026-W25",
+      "post_count": 222,
+      "total_upvotes": 34547,
+      "avg_engagement": 233.0,
+      "ai_share_pct": 33.8
+    },
+    {
+      "year_week": "2026-W26",
+      "post_count": 251,
+      "total_upvotes": 45661,
+      "avg_engagement": 268.0,
+      "ai_share_pct": 36.7
+    },
+    {
+      "year_week": "2026-W27",
+      "post_count": 222,
+      "total_upvotes": 34905,
+      "avg_engagement": 231.4,
+      "ai_share_pct": 24.3
+    },
+    {
+      "year_week": "2026-W28",
+      "post_count": 231,
+      "total_upvotes": 37114,
+      "avg_engagement": 237.2,
+      "ai_share_pct": 27.3
+    },
+    {
+      "year_week": "2026-W29",
+      "post_count": 199,
+      "total_upvotes": 35803,
+      "avg_engagement": 261.4,
+      "ai_share_pct": 28.1
+    }
+  ],
+  "content_type_comparison": [
+    {
+      "content_type": "Link post",
+      "avg_engagement": 256.8
+    },
+    {
+      "content_type": "Self post",
+      "avg_engagement": 256.3
+    }
+  ],
+  "title_length_comparison": [
+    {
+      "title_bucket": "Short (<=6 words)",
+      "avg_engagement": 274.7
+    },
+    {
+      "title_bucket": "Medium (7-12 words)",
+      "avg_engagement": 251.5
+    },
+    {
+      "title_bucket": "Long (13+ words)",
+      "avg_engagement": NaN
+    }
+  ],
+  "virality_distribution": [
+    {
+      "virality_tier": "Low",
+      "count": 2940
+    },
+    {
+      "virality_tier": "Medium (top 50%)",
+      "count": 1760
+    },
+    {
+      "virality_tier": "High (top 20%)",
+      "count": 886
+    },
+    {
+      "virality_tier": "Viral (top 5%)",
+      "count": 294
+    }
+  ]
+}
