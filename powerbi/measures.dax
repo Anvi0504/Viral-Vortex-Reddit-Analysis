@@ -1,0 +1,154 @@
+// ============================================================
+// Viral Vortex — DAX Measures
+// ============================================================
+// How to use: In Power BI Desktop, select the fact_reddit_posts
+// table in the Fields pane → Home tab → "New Measure" → paste each
+// block below one at a time (name is the text before "=").
+// Organize them into a display folder called "_Measures" for a
+// clean Fields pane (right-click each measure → Properties → Display folder).
+// ============================================================
+
+// ---------- Headline KPIs ----------
+
+Total Posts = COUNTROWS(fact_reddit_posts)
+
+Total Upvotes = SUM(fact_reddit_posts[upvotes])
+
+Avg Upvotes = AVERAGE(fact_reddit_posts[upvotes])
+
+Avg Comments = AVERAGE(fact_reddit_posts[num_comments])
+
+Avg Upvote Ratio = AVERAGE(fact_reddit_posts[upvote_ratio])
+
+Total Communities = DISTINCTCOUNT(fact_reddit_posts[subreddit])
+
+Total Creators = DISTINCTCOUNT(fact_reddit_posts[author])
+
+Avg Engagement Score = AVERAGE(fact_reddit_posts[engagement_score])
+
+Total Engagement Score = SUM(fact_reddit_posts[engagement_score])
+
+
+// ---------- AI / Topic Analysis ----------
+
+AI Related Posts = 
+CALCULATE(
+    COUNTROWS(fact_reddit_posts),
+    fact_reddit_posts[is_ai_related] = TRUE
+)
+
+AI Related % = 
+DIVIDE([AI Related Posts], [Total Posts], 0)
+
+Top Topic by Engagement = 
+CALCULATE(
+    SELECTEDVALUE(fact_reddit_posts[topic_category]),
+    TOPN(1,
+        SUMMARIZE(fact_reddit_posts, fact_reddit_posts[topic_category], "avgE", [Avg Engagement Score]),
+        [avgE], DESC
+    )
+)
+
+
+// ---------- Timing Analysis ----------
+
+Best Posting Hour = 
+CALCULATE(
+    SELECTEDVALUE(fact_reddit_posts[posting_hour]),
+    TOPN(1,
+        SUMMARIZE(fact_reddit_posts, fact_reddit_posts[posting_hour], "avgE", [Avg Engagement Score]),
+        [avgE], DESC
+    )
+)
+
+Evening Avg Engagement = 
+CALCULATE(
+    [Avg Engagement Score],
+    fact_reddit_posts[day_period] = "Evening (17-21)"
+)
+
+Morning Avg Engagement = 
+CALCULATE(
+    [Avg Engagement Score],
+    fact_reddit_posts[day_period] = "Morning (5-11)"
+)
+
+Evening vs Morning Uplift % = 
+DIVIDE([Evening Avg Engagement] - [Morning Avg Engagement], [Morning Avg Engagement], 0)
+
+
+// ---------- Community / Creator Analysis ----------
+
+Top Community by Engagement = 
+CALCULATE(
+    SELECTEDVALUE(fact_reddit_posts[subreddit]),
+    TOPN(1,
+        SUMMARIZE(fact_reddit_posts, fact_reddit_posts[subreddit], "avgE", [Avg Engagement Score]),
+        [avgE], DESC
+    )
+)
+
+// Creator rank — use with a table visual filtered to authors with >= 3 posts
+Creator Post Count = COUNTROWS(fact_reddit_posts)
+
+Creator Avg Engagement = AVERAGE(fact_reddit_posts[engagement_score])
+
+// Helper measure for a "min 3 posts" filter on the Top Creators visual
+// (add fact_reddit_posts[author] to a table, then use this in the Filters
+// pane on the visual: "Creator Post Count" is >= 3)
+
+
+// ---------- Virality ----------
+
+Viral Post Count = 
+CALCULATE(
+    COUNTROWS(fact_reddit_posts),
+    fact_reddit_posts[virality_tier] = "Viral (top 5%)"
+)
+
+Viral Post % = DIVIDE([Viral Post Count], [Total Posts], 0)
+
+Viral Post Upvote Share = 
+DIVIDE(
+    CALCULATE(SUM(fact_reddit_posts[upvotes]), fact_reddit_posts[virality_tier] = "Viral (top 5%)"),
+    [Total Upvotes],
+    0
+)
+
+
+// ---------- Trend (requires dim_date related via date_key) ----------
+
+Weekly Avg Engagement = AVERAGE(fact_reddit_posts[engagement_score])
+// Plot this by dim_date[year_week] on the X-axis of a line chart —
+// the relationship handles the weekly grouping automatically.
+
+Posts This Period = COUNTROWS(fact_reddit_posts)
+
+// Week-over-week change (place on a line/card visual with a date axis)
+Engagement WoW Change = 
+VAR CurrentWeek = [Avg Engagement Score]
+VAR PreviousWeek =
+    CALCULATE(
+        [Avg Engagement Score],
+        DATEADD(dim_date[date], -7, DAY)
+    )
+RETURN
+    DIVIDE(CurrentWeek - PreviousWeek, PreviousWeek, 0)
+
+
+// ---------- Title / Content Analysis ----------
+
+Avg Title Word Count = AVERAGE(fact_reddit_posts[title_word_count])
+
+Short Title Avg Engagement = 
+CALCULATE([Avg Engagement Score], fact_reddit_posts[title_word_count] <= 6)
+
+Long Title Avg Engagement = 
+CALCULATE([Avg Engagement Score], fact_reddit_posts[title_word_count] > 12)
+
+
+// ---------- Dynamic title / tooltip helper ----------
+
+KPI Header Text = 
+"Analyzing " & FORMAT([Total Posts], "#,##0") & " posts across " &
+[Total Communities] & " communities"

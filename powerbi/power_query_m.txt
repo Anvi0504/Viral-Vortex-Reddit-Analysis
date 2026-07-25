@@ -1,0 +1,70 @@
+// ============================================================
+// Viral Vortex — Power Query M (optional / reference)
+// ============================================================
+// The CSVs in this folder are already typed and cleaned, so a plain
+// "Get Data > Text/CSV" import works with no changes needed. This M
+// script is provided for reference / in case you re-point the source
+// at a live database or want Power BI to enforce types explicitly.
+//
+// How to use: Home > Transform Data > Home > Advanced Editor > paste
+// (replace the file path with your own).
+// ============================================================
+
+// ---- fact_reddit_posts ----
+let
+    Source = Csv.Document(File.Contents("C:\path\to\powerbi\fact_reddit_posts.csv"),
+        [Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+        {"post_id", type text}, {"title", type text}, {"author", type text},
+        {"subreddit", type text}, {"upvotes", Int64.Type}, {"upvote_ratio", type number},
+        {"num_comments", Int64.Type}, {"created_utc", type datetimezone},
+        {"posting_date", type date}, {"post_url", type text}, {"permalink", type text},
+        {"is_self", type logical}, {"content_type", type text}, {"flair", type text},
+        {"posting_hour", Int64.Type}, {"posting_day_of_week", type text},
+        {"is_weekend", type logical}, {"day_period", type text},
+        {"title_length", Int64.Type}, {"title_word_count", Int64.Type},
+        {"has_question_mark", type logical}, {"has_number", type logical},
+        {"topic_category", type text}, {"is_ai_related", type logical},
+        {"engagement_score", type number}, {"comments_per_upvote", type number},
+        {"virality_tier", type text}, {"date_key", Int64.Type}
+    })
+in
+    ChangedType
+
+
+// ---- dim_date ----
+// let
+//     Source = Csv.Document(File.Contents("C:\path\to\powerbi\dim_date.csv"),
+//         [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+//     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+//     ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+//         {"date_key", Int64.Type}, {"date", type date}, {"year", Int64.Type},
+//         {"quarter", type text}, {"month", Int64.Type}, {"month_name", type text},
+//         {"month_year", type text}, {"week_number", Int64.Type}, {"year_week", type text},
+//         {"day_name", type text}, {"day_of_week_num", Int64.Type}, {"is_weekend", type logical}
+//     }),
+//     SortedByDate = Table.Sort(ChangedType, {{"date", Order.Ascending}})
+// in
+//     SortedByDate
+
+
+// ---- dim_subreddit ----
+// let
+//     Source = Csv.Document(File.Contents("C:\path\to\powerbi\dim_subreddit.csv"),
+//         [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+//     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+//     ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+//         {"subreddit", type text}, {"community_category", type text}
+//     })
+// in
+//     ChangedType
+
+
+// ---- If connecting to MySQL/PostgreSQL instead of CSV ----
+// let
+//     Source = Sql.Database("your-server.example.com", "viral_vortex"),
+//     // or: Source = PostgreSQL.Database("your-server.example.com", "viral_vortex"),
+//     reddit_posts = Source{[Schema="public", Item="reddit_posts"]}[Data]
+// in
+//     reddit_posts

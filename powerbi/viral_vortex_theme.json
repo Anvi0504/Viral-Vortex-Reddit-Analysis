@@ -1,0 +1,63 @@
+{
+  "name": "Viral Vortex",
+  "dataColors": [
+    "#FF3D71",
+    "#FF8A3D",
+    "#2DD4BF",
+    "#8B7CFF",
+    "#5D6180",
+    "#F2C94C",
+    "#4C9AFF",
+    "#EB5757"
+  ],
+  "background": "#12152A",
+  "foreground": "#EDEEF7",
+  "tableAccent": "#FF3D71",
+  "good": "#2DD4BF",
+  "bad": "#FF3D71",
+  "neutral": "#5D6180",
+  "maximum": "#FF3D71",
+  "center": "#8B7CFF",
+  "minimum": "#12152A",
+  "null": "#5D6180",
+  "textClasses": {
+    "callout": { "fontSize": 32, "fontFace": "Segoe UI Semibold", "color": "#EDEEF7" },
+    "title": { "fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#EDEEF7" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#9498B3" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#9498B3" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#141828" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#262B42" } }, "radius": 8 }],
+        "outspacePane": [{ "backgroundColor": { "solid": { "color": "#12152A" } } }],
+        "filterCard": [{ "$id": "Default", "backgroundColor": { "solid": { "color": "#141828" } }, "foregroundColor": { "solid": { "color": "#EDEEF7" } } }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#FF3D71" } }, "fontSize": 28 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#9498B3" } }, "fontSize": 11 }]
+      }
+    },
+    "multiRowCard": {
+      "*": {
+        "card": [{ "outlineColor": { "solid": { "color": "#262B42" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#141828" } } }],
+        "items": [{ "fontColor": { "solid": { "color": "#EDEEF7" } }, "background": { "solid": { "color": "#1B2036" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{ "gridVertical": false, "rowPadding": 6 }],
+        "columnHeaders": [{ "backgroundColor": { "solid": { "color": "#1B2036" } }, "fontColor": { "solid": { "color": "#9498B3" } }, "fontSize": 10 }],
+        "values": [{ "backgroundColor": { "solid": { "color": "#141828" } }, "fontColor": { "solid": { "color": "#EDEEF7" } } }]
+      }
+    }
+  }
+}
