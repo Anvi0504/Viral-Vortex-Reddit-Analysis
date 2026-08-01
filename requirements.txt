@@ -3,3 +3,6 @@ numpy>=1.24
 matplotlib>=3.7
 seaborn>=0.12
 praw>=7.7
+
+# The Streamlit dashboard has its own requirements file — see streamlit_app/requirements.txt
+# (streamlit, plotly) since it's meant to be deployed as a standalone app.

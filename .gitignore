@@ -15,3 +15,8 @@ venv/
 # Uncomment below if your live-collected dataset gets large:
 # data/raw_reddit_posts.csv
 # data/*.db
+
+# Streamlit
+.streamlit/secrets.toml
+streamlit_app/__pycache__/
+streamlit_app/**/__pycache__/
