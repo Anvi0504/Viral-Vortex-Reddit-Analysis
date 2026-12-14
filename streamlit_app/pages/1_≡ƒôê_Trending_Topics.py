@@ -4,13 +4,13 @@ import plotly.express as px
 from utils.data_loader import load_posts, apply_filters
 from utils.sidebar import render_sidebar
 
-st.set_page_config(page_title="Trending Topics — Viral Vortex", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Trending Topics — Viral Vortex", layout="wide")
 
 filters = render_sidebar()
 df = apply_filters(load_posts(), filters["subreddits"], filters["topics"],
                     filters["date_range"], filters["day_periods"])
 
-st.title("📈 Trending Topics")
+st.title(" Trending Topics")
 st.caption("Which topics are attracting the most engagement right now — and how they're trending week over week.")
 
 if df.empty:
